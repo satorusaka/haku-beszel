@@ -14,15 +14,22 @@ Each server's CPU, memory, disk and temperature are sensors too, with 6 hours, 2
 
 ## Set it up
 
-1. In Beszel, add a user with the **readonly** role and share the servers you want with it. Haku sees only those, and this user can't change anything.
-2. Make an API key for that user:
-   - **Beszel 0.21**: open `/_/` on your hub as a superuser, then **users**, the user, **Impersonate**. Set how long it lasts, such as 31536000 seconds for a year, and copy the token.
+1. **Add a read-only user.** Open `/_/` on your hub, such as `http://192.168.1.20:8090/_/`, and sign in as a superuser. Under **users**, add a user with the **readonly** role. This user can't change anything.
+2. **Share your servers with it.** A new user sees no servers until you do one of these:
+   - **All servers:** set `SHARE_ALL_SYSTEMS=true` in the hub's environment and restart the hub. Every Beszel user then sees every server.
+   - **Only some:** in `/_/`, under **systems**, open each server, add the user to **users**, and save.
+3. **Make an API key.**
+   - **Beszel 0.21:** in `/_/`, under **users**, open the user and choose **Impersonate**. Set how long the key lasts in seconds, such as 31536000 for a year, and copy the token. Studio's **Create a key in Beszel** link opens a page that 0.21 doesn't have.
    - **Beszel 0.22** (not released as of December 2026): sign in as that user and use **Settings › API Keys**.
-3. In Studio, install the extension from `satorusaka/haku-beszel`, add the integration, and enter the hub's address and the key.
+4. **Connect it in Studio.** Install the extension from `satorusaka/haku-beszel`, add the integration, and enter the hub's address and the key.
 
 The extension connects only to that address, which is also the only place the key goes. It only reads. Never commit a key to this repository.
 
 A new, renamed or deleted server shows up by itself. Beszel hears from each server once a minute, and Haku reads the hub every 30 seconds.
+
+### If you see "No servers shared with Haku"
+
+Haku is signed in, but the user has no servers. Do step 2. You don't need to reconnect: the servers show up within about a minute.
 
 ## Develop
 
