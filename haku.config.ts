@@ -10,7 +10,7 @@ export default defineExtension({
   description: 'Your servers and containers, from your own Beszel hub.',
   icon: 'dns',
   repository: 'satorusaka/haku-beszel',
-  version: '1.0.0',
+  version: '1.1.0',
   widgets: [serversWidget, serverWidget, containersWidget],
   capabilities: [servers, server, containers],
   settings: [

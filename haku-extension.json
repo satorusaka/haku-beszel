@@ -5,7 +5,7 @@
   "description": "Your servers and containers, from your own Beszel hub.",
   "icon": "dns",
   "repository": "satorusaka/haku-beszel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": {
     "serverMajor": 1
   },
@@ -13,7 +13,7 @@
   "widgets": [
     {
       "path": "release/satorusaka.beszel.containers.widget.json",
-      "sha256": "58765cb8536d95f2fd7c30b219b041788b6ce607b6717be88c8777b38eb722a9"
+      "sha256": "a5234914efbcadf7d3ffe1e3e00c14f3c212d9d9e41e535ccf8dba3c5bc79166"
     },
     {
       "path": "release/satorusaka.beszel.server.widget.json",

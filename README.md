@@ -6,7 +6,7 @@ A Haku extension that shows your servers and containers from your own [Beszel](h
 
 - **Servers** (2×1, 4×2, 4×3, 4×4, 6×3): every server, down first, with its CPU, memory and disk. The 2×1 says "All up", or which one is down.
 - **Server** (2×2, 4×2, 4×3): one server. The larger sizes add its uptime and CPU over the last 24 hours.
-- **Containers** (4×2 to 4×4): one server's running containers, unhealthy first, then by memory.
+- **Containers** (4×2 to 4×4): one server's running containers. A long list scrolls slowly, with unhealthy ones pinned at the top.
 
 Readings above 85% turn amber. **Warn above** changes that on each tile of Servers and Server.
 
