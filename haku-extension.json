@@ -5,11 +5,16 @@
   "description": "Your servers and containers, from your own Beszel hub.",
   "icon": "dns",
   "repository": "satorusaka/haku-beszel",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "compatibility": {
-    "serverMajor": 1
+    "serverMajor": 1,
+    "haku": "0.2.0"
   },
-  "sdk": "0.2.0",
+  "sdk": "0.2.2",
+  "iconFile": {
+    "path": "release/icon.png",
+    "sha256": "0370d944afa03abb97380d8a7b686589a7299efb3b8edfabc25ee0c228e9cba2"
+  },
   "widgets": [
     {
       "path": "release/satorusaka.beszel.containers.widget.json",
