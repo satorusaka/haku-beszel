@@ -32,13 +32,14 @@ export const offWords = (status: WidgetRef, size = 13): WidgetNode[] => [
   when(quiet('Waiting', size), { field: status, equals: 'pending' }),
 ]
 
-export const bar = (reading: WidgetRef, thick = 5): WidgetNode => {
+/** `width` as a number keeps the bar still in a column that is only framed: Haku before 0.2.0 slowly narrows a filling one there. */
+export const bar = (reading: WidgetRef, thick = 5, width: number | 'fill' = 'fill'): WidgetNode => {
   const length = mapClamp(reading, 0, 100, 0, sceneSize.width)
   const line = (ink: string) => glide(rect(0, 0, length, thick, ink, thick / 2))
   return modify(scene('fill', [
     rect(0, 0, sceneSize.width, thick, 'rail', thick / 2), line('fill'),
     group([line('warn')], { opacity: select(compare('lte', reading, warn), 0, 1) }),
-  ], { equivalent: reading, fallback: 'No reading' }), frame({ width: 'fill', height: thick }))
+  ], { equivalent: reading, fallback: 'No reading' }), frame({ width, height: thick }))
 }
 export const percent = (reading: WidgetRef, size: number): WidgetNode[] => {
   const shown = (ink?: string) => value(reading, { unit: '%', unitStyle: 'compact', digits: 0, fallback: '—', ...(ink ? { paint: ink } : {}), typography: mono(size), unitTypography: mono(size) })
