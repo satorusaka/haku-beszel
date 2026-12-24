@@ -16,7 +16,7 @@ const line = (height: number, readings: (item: Item) => WidgetNode[]) => (item: 
 const usage = (item: Item) => [item.cpu!, item.memory!, item.disk!]
 const numbers = (width: number) => (item: Item) => usage(item).map(reading => cell(width, ...percent(reading, 11)))
 const measured = (reading: WidgetRef, width: number) =>
-  modify(stack({ axis: 'vertical', align: 'stretch', gap: 3 }, stack({ axis: 'horizontal', justify: 'end', gap: 0 }, ...percent(reading, 11)), bar(reading, 4)), frame({ width }))
+  modify(stack({ axis: 'vertical', align: 'stretch', gap: 3 }, stack({ axis: 'horizontal', justify: 'end', gap: 0 }, ...percent(reading, 11)), bar(reading, 4, width)), frame({ width }))
 const bars = (width: number, temperature = false) => (item: Item) =>
   [...usage(item).map(reading => measured(reading, width)), ...(temperature ? [cell(temperatureWidth, degrees(item.temperature!))] : [])]
 
@@ -35,7 +35,7 @@ const summary = row(12,
   wide(stack({ axis: 'vertical', align: 'stretch', gap: 1 },
     text(servers.field('headline'), 'body', { size: 14, weight: 'medium', lines: 1 }), quiet(servers.field('detail')))))
 
-const base = widget('satorusaka.beszel.servers', '1.0.0', 'Servers', [servers], {
+const base = widget('satorusaka.beszel.servers', '1.1.0', 'Servers', [servers], {
   '2x1': summary,
   '4x2': board(44, line(17, numbers(44))),
   '4x3..4x4': board(44, line(28, bars(44))),
