@@ -14,7 +14,7 @@ const uptime = when(row(3, quiet('Up'), value(f('uptime'), { unit: f('uptimeUnit
 
 const big = (words: string) => text(words, 'body', { size: 24, weight: 'light' })
 const off: WidgetNode[] = [
-  when(stack({ axis: 'vertical', align: 'start', gap: 4 }, paint(big('Down'), 'down'), row(3, quiet('For'), value(f('since'), { format: 'elapsed', ...plain }))), is('down')),
+  when(stack({ axis: 'vertical', align: 'start', gap: 4 }, paint(big('Down'), 'down'), row(3, quiet('For'), value(f('since'), { format: 'duration', direction: 'since', style: 'largest', ...plain }))), is('down')),
   when(level(big('Paused'), 'secondary'), is('paused')),
   when(level(big('Waiting'), 'secondary'), is('pending')),
 ]
@@ -31,7 +31,7 @@ const day = (height: number) => stack({ axis: 'vertical', align: 'stretch', just
     },
   }), frame({ width: 'fill', height })))
 
-const base = widget('satorusaka.beszel.server', '1.0.0', 'Server', [server], {
+const base = widget('satorusaka.beszel.server', '1.0.1', 'Server', [server], {
   '2x2': column(8, apart(6, name, temperature), when(stack({ axis: 'vertical', align: 'stretch', justify: 'end', gap: 9, fill: true }, line('CPU', 'cpu'), line('Memory', 'memory'), line('Disk', 'disk')), up), ...off),
   '4x2': column(8, apart(10, name, row(12, uptime, temperature)),
     when(stack({ axis: 'horizontal', align: 'stretch', gap: 18, fill: true }, wide(day(34)),
