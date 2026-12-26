@@ -5,12 +5,12 @@
   "description": "Your servers and containers, from your own Beszel hub.",
   "icon": "dns",
   "repository": "satorusaka/haku-beszel",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "compatibility": {
     "serverMajor": 1,
     "haku": "0.2.0"
   },
-  "sdk": "0.2.2",
+  "sdk": "0.6.0",
   "iconFile": {
     "path": "release/icon.png",
     "sha256": "0370d944afa03abb97380d8a7b686589a7299efb3b8edfabc25ee0c228e9cba2"
@@ -18,15 +18,15 @@
   "widgets": [
     {
       "path": "release/satorusaka.beszel.containers.widget.json",
-      "sha256": "a5234914efbcadf7d3ffe1e3e00c14f3c212d9d9e41e535ccf8dba3c5bc79166"
+      "sha256": "14bf3fdb21b094e315738804c3d523d585682deed7fa477adb2ada3248738c88"
     },
     {
       "path": "release/satorusaka.beszel.server.widget.json",
-      "sha256": "fdc7312f385b643f5889df1165780f15f8d7fc03891e773f7ee32f1b5226e3fe"
+      "sha256": "82de914ffb881fef0d8736d3a21eb9cc94c18405f629cd12bdc1afc024418352"
     },
     {
       "path": "release/satorusaka.beszel.servers.widget.json",
-      "sha256": "4d1a553719d6c5c97e2a522daf28431150d65cf36ff47c824802f76fb92b58c5"
+      "sha256": "bdf60ce8a1b904d822a2dd48ba8ba3b7779d99ed99120f9df3a796d9f6d781fe"
     }
   ],
   "capabilities": [

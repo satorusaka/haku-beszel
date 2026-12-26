@@ -1,5 +1,5 @@
 // What the three widgets share: their colours, the warning level and the small pieces they are made of.
-import { circle, compare, frame, glide, group, level, mapClamp, modify, numberSetting, paint, rect, scene, sceneSize, select, setting, stack, text, value, when } from 'haku-sdk/widgets'
+import { circle, compare, frame, glide, group, joined, level, mapClamp, modify, numberSetting, paint, rect, scene, sceneSize, select, setting, stack, text, value, when } from 'haku-sdk/widgets'
 import type { WidgetNode, WidgetRef } from 'haku-sdk/widgets'
 
 export type Item = Readonly<Record<string, WidgetRef>>
@@ -46,3 +46,10 @@ export const percent = (reading: WidgetRef, size: number): WidgetNode[] => {
   return [when(shown(), { field: reading, above: warn, not: true }), when(shown('warn'), { field: reading, above: warn })]
 }
 export const degrees = (reading: WidgetRef) => value(reading, { unit: '°', unitStyle: 'compact', digits: 0, fallback: '—', typography: { size: 13 }, unitTypography: { size: 13 } })
+
+/** "2 more servers": the line for the rows that don't fit. Haku can't always tell how many. */
+export const more = (one: string, other: string) => ({ text: words, count }: Readonly<Record<'text' | 'count', WidgetRef>>) => {
+  const line = (noun?: string) => text(noun ? joined(' ', words, noun) : words, 'label', { size: 11, leading: 'tight', numerals: 'proportional' })
+  return stack({ axis: 'horizontal', align: 'center', justify: 'start', gap: 0 },
+    when(line(one), { field: count, equals: 1 }), when(line(other), { field: count, above: 1 }), when(line(), { field: count, present: false }))
+}

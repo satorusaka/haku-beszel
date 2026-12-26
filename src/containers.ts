@@ -1,12 +1,12 @@
 import { caption, fitList, frame, icon, input, modify, paint, preview, text, value, when, widget } from 'haku-sdk/widgets'
-import { apart, cell, column, mono, offWords, palette, quiet, row, wide } from './parts.ts'
+import { apart, cell, column, mono, more, offWords, palette, quiet, row, wide } from './parts.ts'
 
 const containers = input('containers', 'satorusaka.beszel.containers.v1')
 const f = (name: string) => containers.field(name)
 const up = { field: f('status'), equals: 'up' }
 const count = (field: string) => value(f(field), { digits: 0, typography: mono(11) })
 
-const base = widget('satorusaka.beszel.containers', '1.1.0', 'Containers', [containers], {
+const base = widget('satorusaka.beszel.containers', '1.1.1', 'Containers', [containers], {
   '4x2..4x4': column(6,
     apart(8, wide(text(f('server'), 'caption', { lines: 1 })),
       when(row(8,
@@ -14,7 +14,7 @@ const base = widget('satorusaka.beszel.containers', '1.1.0', 'Containers', [cont
         row(3, count('running'), caption('running'))), up)),
     ...offWords(f('status'), 14),
     when(fitList(f('containers'), {
-      limit: 32, overflow: 'scroll', pin: item => [{ field: item.unhealthy!, equals: true }], remainderNoun: { one: 'container', other: 'containers' }, empty: quiet('No containers'),
+      limit: 32, overflow: 'scroll', pin: item => [{ field: item.unhealthy!, equals: true }], remainder: more('container', 'containers'), empty: quiet('No containers'),
       row: item => modify(row(8,
         when(paint(icon('error', 'Unhealthy', 14, true), 'down'), { field: item.unhealthy!, equals: true }),
         wide(text(item.name!, 'body', { size: 13, lines: 1 })),

@@ -1,6 +1,6 @@
 import { caption, fitList, frame, icon, input, modify, paint, preview, stack, text, value, when, widget } from 'haku-sdk/widgets'
 import type { WidgetNode, WidgetRef } from 'haku-sdk/widgets'
-import { apart, bar, cell, column, degrees, dot, mono, offWords, palette, percent, quiet, row, settings, wide } from './parts.ts'
+import { apart, bar, cell, column, degrees, dot, mono, more, offWords, palette, percent, quiet, row, settings, wide } from './parts.ts'
 import type { Item } from './parts.ts'
 
 const servers = input('servers', 'satorusaka.beszel.servers.v1')
@@ -27,7 +27,7 @@ const tally = (field: string, words: string, ink?: string) => {
 const board = (width: number, item: (item: Item) => WidgetNode, temperature = false) => column(6,
   apart(8, row(8, tally('down', 'down', 'down'), tally('up', 'up')),
     row(12, ...['CPU', 'Mem', 'Disk'].map(name => cell(width, caption(name))), ...(temperature ? [cell(temperatureWidth, caption('Temp'))] : []))),
-  fitList(servers.field('servers'), { limit: 32, row: item, remainderNoun: { one: 'server', other: 'servers' }, empty: quiet('No servers shared with Haku') }))
+  fitList(servers.field('servers'), { limit: 32, row: item, remainder: more('server', 'servers'), empty: quiet('No servers shared with Haku') }))
 
 const summary = row(12,
   when(paint(icon('error', undefined, 28, true), 'down'), down),
@@ -35,7 +35,7 @@ const summary = row(12,
   wide(stack({ axis: 'vertical', align: 'stretch', gap: 1 },
     text(servers.field('headline'), 'body', { size: 14, weight: 'medium', lines: 1 }), quiet(servers.field('detail')))))
 
-const base = widget('satorusaka.beszel.servers', '1.1.0', 'Servers', [servers], {
+const base = widget('satorusaka.beszel.servers', '1.1.1', 'Servers', [servers], {
   '2x1': summary,
   '4x2': board(44, line(17, numbers(44))),
   '4x3..4x4': board(44, line(28, bars(44))),
