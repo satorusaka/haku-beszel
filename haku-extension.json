@@ -5,12 +5,12 @@
   "description": "Your servers and containers, from your own Beszel hub.",
   "icon": "dns",
   "repository": "satorusaka/haku-beszel",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "compatibility": {
     "serverMajor": 1,
     "haku": "0.2.0"
   },
-  "sdk": "0.6.0",
+  "sdk": "0.7.0",
   "iconFile": {
     "path": "release/icon.png",
     "sha256": "0370d944afa03abb97380d8a7b686589a7299efb3b8edfabc25ee0c228e9cba2"
@@ -68,7 +68,7 @@
   "runtime": {
     "module": {
       "path": "release/runtime.js",
-      "sha256": "a527f48c6a86cacec83d8698191b237f8a69be57968b1b5b1afa68a94e6bc2a4"
+      "sha256": "64e4e1e01bb5ff7f4e4970eb47d521cb44898226aeb841a76d4398e188bca395"
     },
     "refreshSeconds": 30,
     "local": [
