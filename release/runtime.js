@@ -22,6 +22,7 @@ var __module = (() => {
   __export(module_exports, {
     catalog: () => catalog,
     history: () => history,
+    identify: () => identify,
     refresh: () => refresh
   });
 
@@ -252,7 +253,11 @@ var __module = (() => {
     };
   }
   var split = (key) => key.split("#");
-  var { catalog, refresh, history } = defineRuntimeModule({
+  var { identify, catalog, refresh, history } = defineRuntimeModule({
+    async identify(ctx) {
+      const { firstRun } = await (await ctx.fetch(new URL("/api/beszel/first-run", server2(ctx)))).json();
+      return typeof firstRun === "boolean" ? "Beszel" : null;
+    },
     async catalog(ctx) {
       const systems = await readSystems(ctx);
       listed = signature(systems);

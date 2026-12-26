@@ -182,3 +182,12 @@ test('says what is wrong with the key or the address', async () => {
   await failing(new Response('', { status: 502 }), error => !error.keyRejected && /answered 502/.test(error.message))
   await failing(new Response('', { status: 308, headers: { location: 'https://beszel.example/' } }), error => /https:\/\/beszel\.example/.test(error.message))
 })
+
+test('the Test button names Beszel, and sends nothing of the Owner’s', async () => {
+  const answering = (answer: () => Response) => startModule({ settings: { address: '192.168.1.20:8090', apiKey: 'made-up-key' }, now, respond: ({ url }) => url.pathname === '/api/beszel/first-run' ? answer() : new Response('', { status: 404 }) })
+  await using module = await answering(() => Response.json({ firstRun: false }))
+  assert.equal(await module.identify('address'), 'Beszel')
+  assert.ok(module.requests.length === 1 && module.requests.every(({ method, headers }) => method === 'GET' && !headers.authorization && !headers['x-api-key'] && !headers['x-emby-token'] && !headers['x-plex-token']))
+  await using other = await answering(() => new Response('<html>'))
+  await rejects(other.identify('address'), error => /no Beszel at this address/.test(error.message))
+})

@@ -134,7 +134,12 @@ function containersReport(system: System, all: Container[]) {
 
 const split = (key: string) => key.split('#') as [string, Part | undefined]
 
-export const { catalog, refresh, history } = defineRuntimeModule<Settings>({
+export const { identify, catalog, refresh, history } = defineRuntimeModule<Settings>({
+  async identify(ctx) {
+    const { firstRun } = await (await ctx.fetch(new URL('/api/beszel/first-run', server(ctx)))).json<{ firstRun?: boolean }>()
+    return typeof firstRun === 'boolean' ? 'Beszel' : null
+  },
+
   async catalog(ctx) {
     const systems = await readSystems(ctx)
     listed = signature(systems)

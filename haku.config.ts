@@ -11,7 +11,7 @@ export default defineExtension({
   icon: 'dns',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-beszel',
-  version: '1.1.2',
+  version: '1.1.3',
   haku: '0.2.0',
   widgets: [serversWidget, serverWidget, containersWidget],
   capabilities: [servers, server, containers],
