@@ -12,6 +12,8 @@ Readings above 85% turn amber. **Warn above** changes that on each tile of Serve
 
 Each server's CPU, memory, disk and temperature are sensors too, with 6 hours, 24 hours and 7 days of history, so Haku's own charts and gauges can show them. A server without a temperature sensor has no temperature.
 
+Full pages can show whether every server is up, one server's uptime, and how many containers run.
+
 ## Set it up
 
 1. **Add a read-only user.** Open `/_/` on your hub, such as `http://192.168.1.20:8090/_/`, and sign in as a superuser. Under **users**, add a user with the **readonly** role. This user can't change anything.
@@ -49,6 +51,7 @@ Needs Node 24. `npm install` brings [haku-sdk](https://github.com/satorusaka/Hak
 | `src/module.ts` | The module Haku runs in its sandbox: Beszel's records to reports and history |
 | `src/capabilities.ts` | What the module reports to the three widgets |
 | `src/servers.ts`, `src/server.ts`, `src/containers.ts` | The widgets; `src/parts.ts` holds what they share |
+| `src/complications.ts` | The small readings for full pages |
 | `release/`, `haku-extension.json` | What Haku installs. Generated: run `npm run build` |
 
 Tested with Beszel 0.21.2.
