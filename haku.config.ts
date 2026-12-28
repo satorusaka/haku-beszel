@@ -1,5 +1,6 @@
 import { defineExtension } from 'haku-sdk/extension'
 import { containers, server, servers } from './src/capabilities.ts'
+import { complications } from './src/complications.ts'
 import containersWidget from './src/containers.ts'
 import serverWidget from './src/server.ts'
 import serversWidget from './src/servers.ts'
@@ -11,9 +12,10 @@ export default defineExtension({
   icon: 'dns',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-beszel',
-  version: '1.1.3',
-  haku: '0.2.0',
+  version: '1.2.0',
+  haku: '0.3.0',
   widgets: [serversWidget, serverWidget, containersWidget],
+  complications,
   capabilities: [servers, server, containers],
   settings: [
     { key: 'address', label: 'Hub address', type: 'address' },

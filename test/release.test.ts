@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
 // `haku verify` checks that the release matches the source and that Haku accepts it. These are the promises to the Owner.
-const { widgets, connection, runtime } = JSON.parse(await readFile(new URL('../haku-extension.json', import.meta.url), 'utf8'))
+const { widgets, complications, connection, runtime } = JSON.parse(await readFile(new URL('../haku-extension.json', import.meta.url), 'utf8'))
 
 test('the release has three widgets, and asks for an address and a key', () => {
   assert.deepEqual(widgets.map(({ path }: { path: string }) => path), ['containers', 'server', 'servers'].map(name => `release/satorusaka.beszel.${name}.widget.json`))
@@ -15,4 +15,8 @@ test('the module reaches only the hub, which alone gets the key, and changes not
   assert.deepEqual(runtime.local.map(({ setting }: { setting: string }) => setting), ['address'])
   assert.deepEqual(runtime.sendTo, { apiKey: ['local:address'] })
   assert.ok(!runtime.actions)
+})
+
+test('the release has three readings for full pages', () => {
+  assert.deepEqual(complications.map(({ path }: { path: string }) => path).sort(), ['containers', 'server', 'servers'].map(name => `release/satorusaka.beszel.${name}-reading.complication.json`))
 })
