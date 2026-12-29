@@ -6,8 +6,8 @@ const f = (name: string) => containers.field(name)
 const up = { field: f('status'), equals: 'up' }
 const count = (field: string) => value(f(field), { digits: 0, typography: mono(11) })
 
-const base = widget('satorusaka.beszel.containers', '1.1.1', 'Containers', [containers], {
-  '4x2..4x4': column(6,
+const base = widget('satorusaka.beszel.containers', '1.2.0', 'Containers', [containers], {
+  '4x2..4x8': column(6,
     apart(8, wide(text(f('server'), 'caption', { lines: 1 })),
       when(row(8,
         when(row(3, paint(count('unhealthy'), 'down'), paint(caption('unhealthy'), 'down')), { field: f('unhealthy'), above: 0 }),
