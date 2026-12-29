@@ -12,7 +12,7 @@ export default defineExtension({
   icon: 'dns',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-beszel',
-  version: '1.2.0',
+  version: '1.3.0',
   haku: '0.3.0',
   widgets: [serversWidget, serverWidget, containersWidget],
   complications,

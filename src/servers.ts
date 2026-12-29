@@ -35,11 +35,11 @@ const summary = row(12,
   wide(stack({ axis: 'vertical', align: 'stretch', gap: 1 },
     text(servers.field('headline'), 'body', { size: 14, weight: 'medium', lines: 1 }), quiet(servers.field('detail')))))
 
-const base = widget('satorusaka.beszel.servers', '1.1.1', 'Servers', [servers], {
+const base = widget('satorusaka.beszel.servers', '1.2.0', 'Servers', [servers], {
   '2x1': summary,
   '4x2': board(44, line(17, numbers(44))),
-  '4x3..4x4': board(44, line(28, bars(44))),
-  '6x3': board(72, line(28, bars(72, true)), true),
+  '4x3..4x8': board(44, line(28, bars(44))),
+  '6x3..6x8': board(72, line(28, bars(72, true)), true),
 }, settings, palette)
 
 const sample = (name: string, status: string, cpu: number | null = null, memory: number | null = null, disk: number | null = null, temperature: number | null = null) =>
